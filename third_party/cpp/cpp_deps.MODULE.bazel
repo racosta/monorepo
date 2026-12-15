@@ -1,13 +1,13 @@
 """C++ toolchain and third-party dependency configuration for Bazel."""
 
 # keep-sorted start
-bazel_dep(name = "abseil-cpp", version = "20260526.0")
-bazel_dep(name = "boringssl", version = "0.20260803.0")
-bazel_dep(name = "fmt", version = "12.2.0")
-bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
+bazel_dep(name = "abseil-cpp", version = "20260817.0")
+bazel_dep(name = "boringssl", version = "0.20261208.0")
+bazel_dep(name = "fmt", version = "12.2.1")
+bazel_dep(name = "googletest", version = "1.18.0.bcr.1")
 bazel_dep(name = "howardhinnant_date", version = "3.0.1")
-bazel_dep(name = "nlohmann_json", version = "3.12.0.bcr.1")
-bazel_dep(name = "rapidjson", version = "1.1.0.bcr.20250205")
+bazel_dep(name = "nlohmann_json", version = "3.12.0.bcr.3")
+bazel_dep(name = "rapidjson", version = "1.1.0.bcr.20250205.1")
 bazel_dep(name = "rules_cc", version = "0.2.30")
 bazel_dep(name = "spdlog", version = "1.17.0")
 bazel_dep(name = "toolchains_llvm", version = "1.14.0")
@@ -34,7 +34,7 @@ llvm.toolchain(
         "linux-x86_64": "c++23",
         "": "c++23",
     },
-    llvm_version = "23.1.5",
+    llvm_version = "23.1.7",
     stdlib = {
         "linux-x86_64": "libc++",
         "": "libc++",
