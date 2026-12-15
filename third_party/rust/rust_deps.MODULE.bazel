@@ -15,6 +15,7 @@ register_toolchains("@rust_toolchains//:all")
 crate = use_extension(
     "@rules_rust//crate_universe:extensions.bzl",
     "crate",
+    isolate = True,
 )
 crate.from_cargo(
     name = "crates",
