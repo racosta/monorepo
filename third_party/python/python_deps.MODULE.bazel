@@ -1,8 +1,8 @@
 """Python third-party dependency configuration for Bazel."""
 
-bazel_dep(name = "aspect_rules_py", version = "1.11.7")
+bazel_dep(name = "aspect_rules_py", version = "1.13.0")
 bazel_dep(name = "cython", version = "3.2.8")
-bazel_dep(name = "rules_python", version = "2.2.0")
+bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "rules_pyrefly", version = "0.1.0")
 archive_override(
     module_name = "rules_pyrefly",
