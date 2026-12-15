@@ -73,7 +73,7 @@ ty_test = lint_test(aspect = ty)
 yamllint = lint_yamllint_aspect(
     binary = Label("//tools/lint:yamllint"),
     config = Label("//:.yamllint.yaml"),
-    extra_args = ["--strict"],
+    args = ["--strict"],
 )
 
 yamllint_test = lint_test(aspect = yamllint)
