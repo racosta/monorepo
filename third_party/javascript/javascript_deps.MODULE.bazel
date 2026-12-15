@@ -2,15 +2,15 @@
 
 # keep-sorted start
 bazel_dep(name = "aspect_rules_jest", version = "0.26.0")
-bazel_dep(name = "aspect_rules_js", version = "3.3.1")
-bazel_dep(name = "rules_nodejs", version = "6.7.5")
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "rules_nodejs", version = "6.7.7")
 # keep-sorted end
 
 ####### Node.js version #########
 # By default you get the node version from DEFAULT_NODE_VERSION in @rules_nodejs//nodejs:repositories.bzl
 # Optionally you can pin a different node version:
 node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node", dev_dependency = True)
-node.toolchain(node_version = "24.13.0")
+node.toolchain(node_version = "24.22.3")
 #################################
 
 npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm", dev_dependency = True)
@@ -24,7 +24,7 @@ use_repo(npm, "npm")
 pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")
 pnpm.pnpm(
     name = "pnpm",
-    pnpm_version = "10.32.1",
+    pnpm_version = "12.29.0",
 )
 
 # Allows developers to use the matching pnpm version, for example:
