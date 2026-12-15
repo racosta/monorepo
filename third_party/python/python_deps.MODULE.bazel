@@ -18,10 +18,6 @@ bazel_dep(name = "rules_uv", version = "0.89.2")
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 python.toolchain(
     configure_coverage_tool = True,
-    python_version = "3.11",
-)
-python.toolchain(
-    configure_coverage_tool = True,
     is_default = True,
     python_version = "3.12",
 )
@@ -31,7 +27,6 @@ python.toolchain(
 )
 use_repo(
     python,
-    "python_3_11",
     "python_3_12",
     "python_3_13",
     "pythons_hub",
@@ -39,11 +34,6 @@ use_repo(
 )
 
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
-pip.parse(
-    hub_name = "pypi_311",
-    python_version = "3.11",
-    requirements_lock = "//third_party/python:requirements_lock_3_11.txt",
-)
 pip.parse(
     hub_name = "pypi_312",
     python_version = "3.12",
