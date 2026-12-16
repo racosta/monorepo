@@ -1,6 +1,7 @@
 """Containers third-party dependency configuration for Bazel."""
 
 bazel_dep(name = "container_structure_test", version = "1.22.1")
+bazel_dep(name = "rules_distroless", version = "0.9.4")
 bazel_dep(name = "rules_oci", version = "2.3.5")
 
 oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
@@ -49,3 +50,66 @@ use_repo(
     "ubuntu",
     "ubuntu_linux_amd64",
 )
+
+apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+apt.sources_list(
+    architectures = ["amd64"],
+    components = ["main"],
+    suites = [
+        "bookworm",
+        "bookworm-updates",
+        "trixie",
+        "trixie-updates",
+    ],
+    types = ["deb"],
+    uris = [
+        # "https://deb.debian.org/debian",
+        # Or pin a snapshot timestamp for full reproducibility:
+        "https://snapshot.debian.org/archive/debian/20261216T213440Z",
+    ],
+)
+apt.install(
+    dependency_set = "bookworm_sysroot",
+    include_transitive = True,
+    packages = [
+        "libc6:amd64",
+        "libc6-dev:amd64",
+        "libgcc-12-dev:amd64",
+        "libgcc-s1:amd64",
+        "libstdc++-12-dev:amd64",
+        "libstdc++6:amd64",
+        "linux-libc-dev:amd64",
+        "zlib1g:amd64",
+        "zlib1g-dev:amd64",
+    ],
+    suites = [
+        "bookworm",
+        "bookworm-updates",
+    ],
+)
+apt.install(
+    dependency_set = "trixie_sysroot",
+    include_transitive = True,
+    packages = [
+        "libc6:amd64",
+        "libc6-dev:amd64",
+        "libgcc-14-dev:amd64",
+        "libgcc-s1:amd64",
+        "libstdc++-14-dev:amd64",
+        "libstdc++6:amd64",
+        "linux-libc-dev:amd64",
+        "zlib1g:amd64",
+        "zlib1g-dev:amd64",
+    ],
+    suites = [
+        "trixie",
+        "trixie-updates",
+    ],
+)
+apt.lock(
+    into = "//third_party/cpp/sysroot:bookworm_sysroot.lock.json",
+)
+apt.lock(
+    into = "//third_party/cpp/sysroot:trixie_sysroot.lock.json",
+)
+use_repo(apt, "bookworm_sysroot", "trixie_sysroot")

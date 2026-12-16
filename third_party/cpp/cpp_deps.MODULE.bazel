@@ -11,6 +11,7 @@ bazel_dep(name = "rapidjson", version = "1.1.0.bcr.20250205.1")
 bazel_dep(name = "rules_cc", version = "0.2.30")
 bazel_dep(name = "rules_cc_autoconf", version = "0.39.0")
 bazel_dep(name = "spdlog", version = "1.17.0")
+bazel_dep(name = "sqlite3", version = "3.54.1")
 bazel_dep(name = "toolchains_llvm", version = "1.14.0")
 # keep-sorted end
 
@@ -41,10 +42,55 @@ llvm.toolchain(
         "": "libc++",
     },
 )
+# llvm.sysroot(
+#     label = "@org_chromium_sysroot_linux_x64_bullseye//sysroot",
+#     targets = ["linux-x86_64"],
+# )
+
+extract_sysroot = use_repo_rule("//third_party/cpp/sysroot:extract_sysroot.bzl", "extract_sysroot")
+
+extract_sysroot(
+    name = "bookworm_sysroot_extracted",
+    package_builds = [
+        "@bookworm_sysroot//libc6/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libc6-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//linux-libc-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libgcc-s1/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libgcc-12-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libstdc++6/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libstdc++-12-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//zlib1g/amd64:BUILD.bazel",
+        "@bookworm_sysroot//zlib1g-dev/amd64:BUILD.bazel",
+    ],
+)
+
+# extract_sysroot(
+#     name = "trixie_sysroot_extracted",
+#     package_builds = [
+#         "@trixie_sysroot//libc6/amd64:BUILD.bazel",
+#         "@trixie_sysroot//libc6-dev/amd64:BUILD.bazel",
+#         "@trixie_sysroot//linux-libc-dev/amd64:BUILD.bazel",
+#         "@trixie_sysroot//libgcc-s1/amd64:BUILD.bazel",
+#         "@trixie_sysroot//libgcc-14-dev/amd64:BUILD.bazel",
+#         "@trixie_sysroot//libstdc++6/amd64:BUILD.bazel",
+#         "@trixie_sysroot//libstdc++-14-dev/amd64:BUILD.bazel",
+#         "@trixie_sysroot//zlib1g/amd64:BUILD.bazel",
+#         "@trixie_sysroot//zlib1g-dev/amd64:BUILD.bazel",
+#     ],
+# )
+
 llvm.sysroot(
-    label = "@org_chromium_sysroot_linux_x64_bullseye//sysroot",
+    name = "llvm_toolchain",
+    label = "@bookworm_sysroot_extracted//sysroot:sysroot",
     targets = ["linux-x86_64"],
 )
+
+# llvm.sysroot(
+#     name = "llvm_toolchain",
+#     label = "@trixie_sysroot_extracted//sysroot:sysroot",
+#     targets = ["linux-x86_64"],
+# )
+
 use_repo(llvm, "llvm_toolchain")
 use_repo(llvm, "llvm_toolchain_llvm")  # if you depend on specific tools in scripts
 

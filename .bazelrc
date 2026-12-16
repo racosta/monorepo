@@ -42,3 +42,6 @@ coverage --collect_code_coverage
 coverage --copt=-g
 coverage --copt=-O0
 coverage --experimental_generate_llvm_lcov
+
+test --test_summary=detailed
+test --verbose_test_summary
