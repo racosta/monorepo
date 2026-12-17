@@ -72,6 +72,11 @@
           #fi
 
           #source "${pkgs.blesh}/share/blesh/ble.sh"
+          # Only attach ble.sh in interactive Bash shells
+          if [[ -z "''${BLE_VERSION:-}" ]]; then
+            source "${pkgs.blesh}/share/blesh/ble.sh" --noattach
+            ble-attach
+          fi
 
           onefetch --nerd-fonts --number-of-languages=8
         fi
