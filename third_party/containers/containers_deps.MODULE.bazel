@@ -112,4 +112,17 @@ apt.lock(
 apt.lock(
     into = "//third_party/cpp/sysroot:trixie_sysroot.lock.json",
 )
-use_repo(apt, "bookworm_sysroot", "trixie_sysroot")
+use_repo(
+    apt,
+    "bookworm_libc6-amd64_2.36-9-deb12u14",
+    "bookworm_libc6-dev-amd64_2.36-9-deb12u14",
+    "bookworm_libgcc-12-dev-amd64_12.2.0-14-deb12u1",
+    "bookworm_libgcc-s1-amd64_12.2.0-14-deb12u1",
+    "bookworm_libstdc---12-dev-amd64_12.2.0-14-deb12u1",
+    "bookworm_libstdc--6-amd64_12.2.0-14-deb12u1",
+    "bookworm_linux-libc-dev-amd64_6.1.176-1",
+    "bookworm_sysroot",
+    "bookworm_zlib1g-amd64_1-1.2.13.dfsg-1",
+    "bookworm_zlib1g-dev-amd64_1-1.2.13.dfsg-1",
+    "trixie_sysroot",
+)
