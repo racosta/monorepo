@@ -40,3 +40,13 @@ TEST(LookupEngineTest, AddingWords) {
   EXPECT_EQ(engine.checkEntry("fire"), 1);
   EXPECT_EQ(engine.checkEntry("dfbubu"), 0);
 }
+
+TEST(LookupEngineTest, CheckSqliteErrorOnReadOnlyCreate) {
+  // Opening an in-memory database as read-only succeeds,
+  // but CREATE TABLE in the constructor fails and triggers checkSqlite().
+  EXPECT_THROW(LookupEngine(":memory:", false), std::runtime_error);
+}
+
+TEST(LookupEngineTest, CheckSqliteErrorOnMissingFile) {
+  EXPECT_THROW(LookupEngine("does_not_exist.db", false), std::runtime_error);
+}
