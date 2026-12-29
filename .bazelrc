@@ -45,3 +45,4 @@ coverage --experimental_generate_llvm_lcov
 
 test --test_summary=detailed
 test --verbose_test_summary
+test --test_env=GO_TEST_WRAP_TESTV=1
