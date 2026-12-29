@@ -91,9 +91,8 @@
           black.enable = true;
           buildifier = {
             enable = true;
-            package = pkgs.buildifier;
             description = "Format Bazel files with buildifier";
-            entry = "${pkgs.buildifier}/bin/buildifier";
+            entry = "${pkgs.bazelisk}/bin/bazelisk run //:buildifier";
             types = [ "bazel" ];
           };
           check-added-large-files.enable = true;

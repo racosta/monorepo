@@ -60,5 +60,5 @@ def cython_library(name, srcs, deps = [], **kwargs):
         srcs = py_srcs + py_stub_targets,
         data = [":" + name + ".so"] + pyi_srcs,
         visibility = ["//visibility:public"],
-        **kwargs
+        **kwargs,
     )

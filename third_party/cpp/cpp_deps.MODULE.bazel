@@ -58,7 +58,6 @@ llvm.sysroot(
     label = "@bookworm_sysroot_extracted//sysroot:sysroot",
     targets = ["linux-x86_64"],
 )
-
 use_repo(llvm, "llvm_toolchain")
 use_repo(llvm, "llvm_toolchain_llvm")  # if you depend on specific tools in scripts
 

@@ -41,6 +41,7 @@ build:lint --@aspect_rules_lint//lint:fail_on_violation
 coverage --collect_code_coverage
 coverage --copt=-g
 coverage --copt=-O0
+coverage --strip=never
 coverage --experimental_generate_llvm_lcov
 
 test --test_summary=detailed
