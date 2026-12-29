@@ -54,7 +54,7 @@ def py_image_layer_owned(
     py_image_layer(
         name = base_layer_name,
         binary = binary,
-        **kwargs
+        **kwargs,
     )
 
     native.genrule(
