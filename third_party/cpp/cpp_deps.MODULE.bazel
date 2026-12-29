@@ -17,15 +17,26 @@ bazel_dep(name = "toolchains_llvm", version = "1.14.0")
 sysroot = use_repo_rule("@toolchains_llvm//toolchain:sysroot.bzl", "sysroot")
 
 sysroot(
-    name = "org_chromium_sysroot_linux_x64_stretch",
-    sha256 = "84656a6df544ecef62169cfe3ab6e41bb4346a62d3ba2a045dc5a0a2ecea94a3",
-    urls = ["https://commondatastorage.googleapis.com/chrome-linux-sysroot/toolchain/2202c161310ffde63729f29d27fe7bb24a0bc540/debian_stretch_amd64_sysroot.tar.xz"],
-)
-
-sysroot(
     name = "org_chromium_sysroot_linux_x64_bullseye",
     sha256 = "f6b758d880a6df264e2581788741623320d548508f07ffc2ae6a29d0c13d647d",
     urls = ["https://commondatastorage.googleapis.com/chrome-linux-sysroot/toolchain/2e7ada854015a4cc60fc812112d261af44213ed0/debian_bullseye_amd64_sysroot.tar.xz"],
+)
+
+extract_sysroot = use_repo_rule("//third_party/cpp/sysroot:extract_sysroot.bzl", "extract_sysroot")
+
+extract_sysroot(
+    name = "bookworm_sysroot_extracted",
+    package_builds = [
+        "@bookworm_sysroot//libc6/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libc6-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//linux-libc-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libgcc-s1/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libgcc-12-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libstdc++6/amd64:BUILD.bazel",
+        "@bookworm_sysroot//libstdc++-12-dev/amd64:BUILD.bazel",
+        "@bookworm_sysroot//zlib1g/amd64:BUILD.bazel",
+        "@bookworm_sysroot//zlib1g-dev/amd64:BUILD.bazel",
+    ],
 )
 
 # Configure and register the toolchain.
@@ -42,7 +53,7 @@ llvm.toolchain(
     },
 )
 llvm.sysroot(
-    label = "@org_chromium_sysroot_linux_x64_bullseye//sysroot",
+    label = "@bookworm_sysroot_extracted//sysroot:sysroot",
     targets = ["linux-x86_64"],
 )
 use_repo(llvm, "llvm_toolchain")
