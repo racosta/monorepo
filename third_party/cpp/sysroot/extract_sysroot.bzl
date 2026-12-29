@@ -42,6 +42,28 @@ def _extract_sysroot_impl(rctx):
                     fail("Failed extracting %s:\n%s%s" % (tar_files[0], result.stdout, result.stderr))
                 break
 
+    # Rewrite absolute symlinks inside sysroot/ to relative paths so they resolve
+    # inside the sysroot instead of pointing to the host (or getting pruned).
+    relativize = rctx.execute([
+        "python3",
+        "-c",
+        """
+import os
+root = os.path.abspath("sysroot")
+for dirpath, dirnames, filenames in os.walk(root):
+    for name in filenames + dirnames:
+        full = os.path.join(dirpath, name)
+        if os.path.islink(full):
+            target = os.readlink(full)
+            if os.path.isabs(target):
+                rel = os.path.relpath(os.path.join(root, target.lstrip("/")), dirpath)
+                os.unlink(full)
+                os.symlink(rel, full)
+""",
+    ])
+    if relativize.return_code != 0:
+        fail("Failed relativizing symlinks:\n%s%s" % (relativize.stdout, relativize.stderr))
+
     # Remove dangling symlinks (e.g. libasan.so -> missing libasan8 package)
     # so Bazel's sandboxer doesn't fail with IOException on unsupported file types.
     cleanup = rctx.execute([

@@ -64,7 +64,7 @@
 
       enterShell = ''
         if [[ $- == *i* ]]; then
-          alias ls='eza --icons'
+          alias ls='eza --icons=auto'
 
           #if [[ -n "$GHCR_PAT" ]]; then
           #  echo -n "🔑Logging into GitHub Container Registry with provided GHCR_PAT ... "
