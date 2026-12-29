@@ -70,6 +70,7 @@ apt.install(
     dependency_set = "bookworm_sysroot",
     include_transitive = True,
     packages = [
+        "libasan8:amd64",
         "libc6:amd64",
         "libc6-dev:amd64",
         "libgcc-12-dev:amd64",
@@ -90,6 +91,7 @@ apt.lock(
 )
 use_repo(
     apt,
+    "bookworm_libasan8-amd64_12.2.0-14-deb12u1",
     "bookworm_libc6-amd64_2.36-9-deb12u14",
     "bookworm_libc6-dev-amd64_2.36-9-deb12u14",
     "bookworm_libgcc-12-dev-amd64_12.2.0-14-deb12u1",

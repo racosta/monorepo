@@ -42,6 +42,18 @@ def _extract_sysroot_impl(rctx):
                     fail("Failed extracting %s:\n%s%s" % (tar_files[0], result.stdout, result.stderr))
                 break
 
+    # Remove dangling symlinks (e.g. libasan.so -> missing libasan8 package)
+    # so Bazel's sandboxer doesn't fail with IOException on unsupported file types.
+    cleanup = rctx.execute([
+        "find",
+        "sysroot",
+        "-xtype",
+        "l",
+        "-delete",
+    ])
+    if cleanup.return_code != 0:
+        fail("Failed cleaning dangling symlinks:\n%s%s" % (cleanup.stdout, cleanup.stderr))
+
     if hasattr(rctx, "repo_metadata"):
         return rctx.repo_metadata(reproducible = True)
     return None

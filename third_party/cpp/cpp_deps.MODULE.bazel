@@ -27,6 +27,7 @@ extract_sysroot = use_repo_rule("//third_party/cpp/sysroot:extract_sysroot.bzl",
 extract_sysroot(
     name = "bookworm_sysroot_extracted",
     package_builds = [
+        "@bookworm_sysroot//libasan8/amd64:BUILD.bazel",
         "@bookworm_sysroot//libc6/amd64:BUILD.bazel",
         "@bookworm_sysroot//libc6-dev/amd64:BUILD.bazel",
         "@bookworm_sysroot//linux-libc-dev/amd64:BUILD.bazel",
