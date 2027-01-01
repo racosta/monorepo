@@ -16,6 +16,12 @@ impl DropBomb {
   }
 }
 
+impl Default for DropBomb {
+  fn default() -> Self {
+    Self::new()
+  }
+}
+
 impl Drop for DropBomb {
   fn drop(&mut self) {
     if !self.defused {

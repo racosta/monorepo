@@ -3,10 +3,12 @@
 edition = "2024"
 name    = "all_crate_deps"
 publish = false
-version = "0.0.2"
+version = "0.0.3"
 
 [lib]
 path = "fake.rs"
 
 [dependencies]
-anyhow = "1.0.100"
+anyhow            = "1.0.106"
+assert_cmd        = "2.2.2"
+pretty_assertions = "1.4.1"
