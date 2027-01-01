@@ -25,6 +25,7 @@ build --copt=-Wno-unused-command-line-argument
 build --@rules_rust//rust/settings:rustfmt.toml=//:.rustfmt.toml
 
 # Enable linting on build or test commands
+build:lint --aspects=@rules_rust//rust:defs.bzl%rust_clippy_aspect
 build:lint --aspects=//tools/lint:linters.bzl%bandit
 build:lint --aspects=//tools/lint:linters.bzl%buildifier
 build:lint --aspects=//tools/lint:linters.bzl%clang_tidy
@@ -33,6 +34,7 @@ build:lint --aspects=//tools/lint:linters.bzl%ruff
 build:lint --aspects=//tools/lint:linters.bzl%ty
 build:lint --aspects=//tools/lint:linters.bzl%yamllint
 build:lint --aspects=//tools/lint:linters.bzl%pyrefly_aspect
+build:lint --output_groups=+clippy_checks
 build:lint --output_groups=+lint
 build:lint --output_groups=+pyrefly
 
@@ -43,6 +45,8 @@ coverage --copt=-g
 coverage --copt=-O0
 coverage --strip=never
 coverage --experimental_generate_llvm_lcov
+# See https://github.com/bazelbuild/rules_rust/issues/4688
+coverage --instrument_test_targets
 
 test --test_summary=detailed
 test --verbose_test_summary

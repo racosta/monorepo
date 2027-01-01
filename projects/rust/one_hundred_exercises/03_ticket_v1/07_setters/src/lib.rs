@@ -45,7 +45,7 @@ impl Ticket {
   }
 }
 
-fn validate_title(title: &String) {
+fn validate_title(title: &str) {
   if title.is_empty() {
     panic!("Title cannot be empty");
   }
@@ -54,7 +54,7 @@ fn validate_title(title: &String) {
   }
 }
 
-fn validate_description(description: &String) {
+fn validate_description(description: &str) {
   if description.is_empty() {
     panic!("Description cannot be empty");
   }
@@ -63,9 +63,9 @@ fn validate_description(description: &String) {
   }
 }
 
-fn validate_status(status: &String) {
+fn validate_status(status: &str) {
   let allowed_statuses = ["To-Do", "In Progress", "Done"];
-  if !allowed_statuses.contains(&status.as_str()) {
+  if !allowed_statuses.contains(&status) {
     panic!("Only `To-Do`, `In Progress`, and `Done` statuses are allowed");
   }
 }

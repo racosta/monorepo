@@ -61,7 +61,7 @@ impl Order {
     self.quantity * self.unit_price
   }
 
-  fn validate_product_name(product_name: &String) {
+  fn validate_product_name(product_name: &str) {
     if product_name.is_empty() {
       panic!("Product name cannot be empty");
     }

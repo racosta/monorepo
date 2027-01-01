@@ -17,7 +17,7 @@ pub const FRENCH_HELLO_PREFIX: &str = "Bonjour, ";
 
 pub fn hello(name: &str, language: &str) -> String {
   let prefix = greeting_prefix(language);
-  let final_name = name.is_empty().then_some("World").unwrap_or(&name);
+  let final_name = if name.is_empty() { "World" } else { name };
   format!("{prefix}{final_name}!")
 }
 
